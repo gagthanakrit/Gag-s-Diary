@@ -264,11 +264,39 @@
       box-shadow: var(--shadow);
       transition: opacity 0.2s ease, border-color 0.2s ease;
     }
-    .stop-card.done {
-      opacity: 0.68;
-      border-color: #B7DEC9;
-      background: #FAFDFB;
+    .stop-card.passed {
+      opacity: 0.52;
+      background: #F3F1EC;
+      border-color: #E2DDD2;
     }
+    .stop-card.passed .stop-title,
+    .stop-card.passed .stop-desc {
+      color: var(--muted);
+    }
+    .stop-card.active-now {
+      border: 2px solid var(--green);
+      background: #F6FCF9;
+      box-shadow: 0 6px 20px rgba(31, 122, 83, 0.14);
+    }
+    .stop-card.upcoming {
+      border: 2px solid var(--gold);
+      background: #FFFDF7;
+      box-shadow: 0 6px 20px rgba(217, 155, 38, 0.14);
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .status-badge.passed { background: #E5E7EB; color: #4B5563; }
+    .status-badge.active-now { background: var(--green); color: #fff; }
+    .status-badge.upcoming { background: var(--gold); color: #fff; }
+    .status-badge.scheduled { background: #EDF1F8; color: var(--navy); }
     .stop-top {
       display: flex;
       justify-content: space-between;
@@ -575,12 +603,15 @@
 <script>
   const TRIP_DATA = {
     day1: {
+      date: "2026-12-20",
       title: "วันที่ 1 — อาทิตย์ 20 ธ.ค. 2026: ถึงสนามบินคันไซ → เกียวโต → อุจิ → กิออน",
       alert: "💡 วันแรกบินไฟลท์ดึก ถึง 08:45 — เน้นฝากกระเป๋าที่โรงแรมก่อน แล้วไปเดินชิลที่เมืองชาเขียวอุจิ กลับโรงแรมพักผ่อนไม่ดึกครับ",
       stops: [
         {
           id: "d1_1",
           time: "08:45 – 09:45",
+          start: "08:45",
+          end: "09:45",
           block: "เช้า",
           title: "ลงเครื่อง KIX Terminal 2 & นั่งรถบัสฟรีไป Terminal 1",
           desc: "ผ่าน ตม. รับกระเป๋า แล้วเดินออกมานั่งรถชัทเทิลบัสฟรีไป อาคาร 1 (สถานีรถไฟ Kansai Airport)",
@@ -591,6 +622,8 @@
         {
           id: "d1_2",
           time: "10:00 – 11:20",
+          start: "10:00",
+          end: "11:20",
           block: "เช้า",
           title: "นั่ง JR Haruka ตรงเข้าสถานีเกียวโต (ไม่ต้องเปลี่ยนขบวน)",
           desc: "ขึ้นรถไฟด่วน JR Haruka Limited Express จากสนามบินตรงถึงสถานี Kyoto มีที่วางกระเป๋าใหญ่และที่นั่งสบาย",
@@ -601,6 +634,8 @@
         {
           id: "d1_3",
           time: "11:30 – 12:00",
+          start: "11:30",
+          end: "12:00",
           block: "เที่ยง",
           title: "ฝากกระเป๋าที่ The M's Kyoto Hotel",
           desc: "ออกทาง Hachijo East Exit (八条東口) เดิน 4–5 นาทีถึงโรงแรม ฝากกระเป๋าไว้ก่อนเช็คอินบ่าย",
@@ -611,6 +646,8 @@
         {
           id: "d1_4",
           time: "12:40 – 15:45",
+          start: "12:40",
+          end: "15:45",
           block: "บ่าย",
           title: "เมืองอุจิ (Uji): ทานมื้อเที่ยง + วัดเบียวโดอิน + ถนนชาเขียว",
           desc: "นั่งรถไฟ JR ไปอุจิ ทานมื้อเที่ยงแถวสถานี เดินเล่นถนน Byodoin Omotesando และเข้าชมวัดเบียวโดอิน (ค่าเข้า ¥700)",
@@ -621,6 +658,8 @@
         {
           id: "d1_5",
           time: "16:30 – 19:30",
+          start: "16:30",
+          end: "19:30",
           block: "เย็น",
           title: "ย่านกิออน (Gion), ศาลเจ้ายาซากะ & มื้อเย็น",
           desc: "เดินข้ามสะพานแม่น้ำอุจิไปขึ้นรถไฟสาย Keihan เข้าเมืองเกียวโต ชมศาลเจ้ายาซากะยามค่ำ และทานมื้อเย็นย่านกิออน",
@@ -631,6 +670,8 @@
         {
           id: "d1_6",
           time: "19:35 – 20:05",
+          start: "19:35",
+          end: "20:05",
           block: "ค่ำ",
           title: "กลับโรงแรม The M's Kyoto Hotel พักผ่อน",
           desc: "นั่งรถบัสสาย 206 ตรงกลับสถานีเกียวโต (หรือรถไฟ Keihan + JR) แล้วเดินกลับโรงแรม",
@@ -641,12 +682,15 @@
       ]
     },
     day2: {
+      date: "2026-12-21",
       title: "วันที่ 2 — จันทร์ 21 ธ.ค. 2026: เที่ยวไฮไลท์เกียวโตทั้งวัน",
       alert: "⚠️ ตลาดนิชิกิ (Nishiki Market) ปิดประมาณ 17:00–18:00 น. ตามแผนนี้เราจะไปถึง 15:45 เดินชิมได้สบายครับ",
       stops: [
         {
           id: "d2_1",
           time: "07:00 – 08:30",
+          start: "07:00",
+          end: "08:30",
           block: "เช้าตรู่",
           title: "ศาลเจ้าฟูชิมิ อินาริ (เสาโทริอิสีแดง)",
           desc: "ออกจากโรงแรม 06:45 ไปถึงเช้าคนน้อย อากาศดี เดินถ่ายรูปเท่าที่คุณพ่อคุณแม่สบาย",
@@ -657,6 +701,8 @@
         {
           id: "d2_2",
           time: "09:10 – 12:20",
+          start: "09:10",
+          end: "12:20",
           block: "สาย–เที่ยง",
           title: "ป่าไผ่อาราชิยามะ (Arashiyama) + มื้อเที่ยง",
           desc: "นั่งรถไฟย้อนกลับ Kyoto แล้วต่อสาย Sagano ไปอาราชิยามะ เดินชมป่าไผ่ สะพานโทเก็ตสึเคียว และทานมื้อเที่ยง",
@@ -667,6 +713,8 @@
         {
           id: "d2_3",
           time: "13:20 – 15:20",
+          start: "13:20",
+          end: "15:20",
           block: "บ่าย",
           title: "วัดน้ำใส คิโยมิซุเดระ (Kiyomizu-dera) & ถนนซันเน็นซากะ",
           desc: "เข้าชมวัดน้ำใส (ค่าเข้า ¥500) แล้วเดินลงเนินชมร้านค้าโบราณซันเน็นซากะ / นิเน็นซากะ",
@@ -677,6 +725,8 @@
         {
           id: "d2_4",
           time: "15:45 – 17:15",
+          start: "15:45",
+          end: "17:15",
           block: "บ่ายแก่",
           title: "ตลาดนิชิกิ (Nishiki Market)",
           desc: "เดินชิมของอร่อยเกียวโต (ต้องถึงก่อน 17:00–18:00 ร้านเริ่มทยอยปิด)",
@@ -687,6 +737,8 @@
         {
           id: "d2_5",
           time: "17:30 – 19:10",
+          start: "17:30",
+          end: "19:10",
           block: "เย็น",
           title: "มื้อเย็นแถวสถานี Kyoto → กลับโรงแรมเก็บกระเป๋า",
           desc: "ทานข้าวเย็นใกล้สถานีเกียวโต (มีร้านอาหารเยอะ เดินง่าย) แล้วเดินกลับโรงแรมเตรียมกระเป๋าสำหรับส่งไปโอซาก้าพรุ่งนี้เช้า",
@@ -697,12 +749,15 @@
       ]
     },
     day3: {
+      date: "2026-12-22",
       title: "วันที่ 3 — อังคาร 22 ธ.ค. 2026: ส่งกระเป๋า → นารา → โอซาก้า",
       alert: "🧳 สำคัญมาก! ต้องเอากระเป๋าเดินทางลงมาฝากส่งแบบ Same-Day Delivery ที่ล็อบบี้ก่อน 08:30–09:00 น. เพื่อให้กระเป๋าถึงโรงแรม Quintessa โอซาก้าในเย็นวันนี้",
       stops: [
         {
           id: "d3_1",
           time: "ก่อน 08:30",
+          start: "07:30",
+          end: "08:30",
           block: "เช้า",
           title: "เช็คเอาท์ The M's Kyoto & ส่งกระเป๋าไปโอซาก้า",
           desc: "ส่งกระเป๋า 4 ใบแบบ Same-Day Delivery ไปรอที่ Quintessa Hotel Osaka Shinsaibashi จะได้เที่ยวนาราแบบตัวปลิว",
@@ -713,6 +768,8 @@
         {
           id: "d3_2",
           time: "08:45 – 14:30",
+          start: "08:45",
+          end: "14:30",
           block: "เช้า–บ่าย",
           title: "สวนนารา, วัดโทไดจิ (หลวงพ่อโต) & มื้อเที่ยง",
           desc: "นั่งรถไฟ Kintetsu ตรงจากเกียวโตถึงนารา ให้อาหารกวาง (ขนมเซมเบ้ ¥200 เงินสด), ชมวัดโทไดจิ (¥800), ทานมื้อเที่ยงแถวถนน Higashimuki",
@@ -723,6 +780,8 @@
         {
           id: "d3_3",
           time: "14:40 – 15:45",
+          start: "14:40",
+          end: "15:45",
           block: "บ่าย",
           title: "นั่งรถไฟตรงเข้านัมบะ → เช็คอิน Quintessa Hotel",
           desc: "นั่ง Kintetsu Rapid Express ตรงเข้า Osaka-Namba ต่อใต้ดิน 1 ป้ายถึง Shinsaibashi ออก Exit 4-B หรือ Exit 6 เดิน 5 นาทีถึงโรงแรม",
@@ -733,6 +792,8 @@
         {
           id: "d3_4",
           time: "17:30 – 20:45",
+          start: "17:30",
+          end: "20:45",
           block: "เย็น–ค่ำ",
           title: "มื้อเย็น & เดินเล่นโดทงโบริ / ชินไซบาชิ",
           desc: "เดินจากโรงแรม 5–10 นาที ชิมอาหารโอซาก้า ถ่ายรูปป้ายกูลิโกะ ช้อปปิ้งถนนชินไซบาชิ (ตลาดคุโรมงปิดเย็นแล้ว เน้นโดทงโบริแทน)",
@@ -743,12 +804,15 @@
       ]
     },
     day4: {
+      date: "2026-12-23",
       title: "วันที่ 4 — พุธ 23 ธ.ค. 2026: เที่ยวโกเบ (Kobe Day Trip)",
       alert: "🥩 ร้าน Steakland Kobe เปิด 11:00 น. — แนะนำออกจากโรงแรม 09:50 น. เพื่อไปต่อคิวรอบแรก 10:50 น. จะได้ทานเลยไม่ต้องรอนาน",
       stops: [
         {
           id: "d4_1",
           time: "09:50 – 10:45",
+          start: "09:50",
+          end: "10:45",
           block: "เช้า",
           title: "เดินทางจากชินไซบาชิ → เมืองโกเบ (Sannomiya)",
           desc: "นั่งใต้ดินไป Umeda แล้วต่อรถไฟ JR Special Rapid หรือ Hankyu ไปลงสถานี Sannomiya",
@@ -759,6 +823,8 @@
         {
           id: "d4_2",
           time: "10:50 – 12:15",
+          start: "10:50",
+          end: "12:15",
           block: "เที่ยง",
           title: "ทานเนื้อโกเบที่ Steakland Kobe (เปิด 11:00)",
           desc: "เดินจากสถานี Sannomiya 3–5 นาที รอหน้าร้าน 10:50 เพื่อเข้าทานรอบแรก (จ่ายด้วย YouTrip ได้)",
@@ -769,6 +835,8 @@
         {
           id: "d4_3",
           time: "12:35 – 14:45",
+          start: "12:35",
+          end: "14:45",
           block: "บ่าย",
           title: "นั่งกระเช้าชมสวนสมุนไพรนุโนะบิกิ (Nunobiki Herb Gardens)",
           desc: "นั่งกระเช้าขึ้นเขา ชมวิวเมืองโกเบและสวนดอกไม้แบบไม่ต้องเดินขึ้นเขาให้เหนื่อย (ค่ากระเช้าไป-กลับ ¥2,500)",
@@ -779,6 +847,8 @@
         {
           id: "d4_4",
           time: "15:20 – 17:00",
+          start: "15:20",
+          end: "17:00",
           block: "บ่ายแก่",
           title: "ท่าเรือโกเบ (Meriken Park & Kobe Port Tower)",
           desc: "นั่งกระเช้าลงมา กลับสถานี Motomachi แล้วเดินชิลริมอ่าวโกเบ ถ่ายรูปกับ Kobe Port Tower",
@@ -789,6 +859,8 @@
         {
           id: "d4_5",
           time: "17:15 – 20:15",
+          start: "17:15",
+          end: "20:15",
           block: "เย็น–ค่ำ",
           title: "นั่งรถไฟตรงกลับนัมบะ → มื้อเย็นชินไซบาชิ",
           desc: "นั่งรถไฟสาย Hanshin Rapid Express จาก Motomachi ตรงเข้า Osaka-Namba ไม่ต้องเปลี่ยนรถที่ Umeda",
@@ -799,12 +871,15 @@
       ]
     },
     day5: {
+      date: "2026-12-24",
       title: "วันที่ 5 — พฤหัส 24 ธ.ค. 2026: ช้อปปิ้ง, ข้าวแกงกะหรี่ & บินกลับไทย",
       alert: "⏰ ต้องเช็คเอาท์โรงแรม Quintessa ไม่เกิน 14:00 น.! ใครอยากทาน Hakugintei สาขาหลัก ให้ไปต่อคิว 11:15 น. เพื่อเข้ารอบแรก 11:45 น.",
       stops: [
         {
           id: "d5_1",
           time: "09:30 – 11:00",
+          start: "09:30",
+          end: "11:00",
           block: "เช้า",
           title: "ช้อปปิ้งเก็บตกย่านชินไซบาชิ / นัมบะ",
           desc: "ซื้อของฝาก, ดองกี้, หรือชีสเค้กลุงริคุโระ (Uncle Rikuro's) แถวนัมบะ (เก็บกระเป๋าไว้ในห้องก่อนเช็คเอาท์)",
@@ -815,6 +890,8 @@
         {
           id: "d5_2",
           time: "11:15 – 12:30",
+          start: "11:15",
+          end: "12:30",
           block: "เที่ยง",
           title: "ข้าวแกงกะหรี่ Hakugintei สาขาหลัก (ตัวเลือก)",
           desc: "ร้านเปิด 11:45 น. (รับเฉพาะเงินสด) นั่งใต้ดินจาก Shinsaibashi แค่ 1 ป้ายไปลง Honmachi ถึงก่อนเปิดได้ทานรอบแรก",
@@ -825,6 +902,8 @@
         {
           id: "d5_3",
           time: "12:45 – 13:55",
+          start: "12:45",
+          end: "13:55",
           block: "บ่าย",
           title: "แพ็คของ & เช็คเอาท์ Quintessa Hotel (ก่อน 14:00)",
           desc: "ตรวจเช็คสัมภาระและพาสปอร์ตให้ครบ เช็คเอาท์ก่อน 14:00 น.",
@@ -835,6 +914,8 @@
         {
           id: "d5_4",
           time: "14:00 – 15:20",
+          start: "14:00",
+          end: "15:20",
           block: "บ่าย",
           title: "เดินทางไปสนามบินคันไซ (KIX Terminal 2)",
           desc: "นั่งใต้ดิน 1 ป้ายไป Namba แล้วต่อรถไฟ Nankai Airport Express ตรงถึงสนามบิน แล้วต่อบัสฟรีไป T2",
@@ -845,6 +926,8 @@
         {
           id: "d5_5",
           time: "15:20 – 19:15",
+          start: "15:20",
+          end: "19:15",
           block: "เย็น–ค่ำ",
           title: "เช็คอินสนามบิน ทานมื้อเย็น & บินกลับกรุงเทพฯ (MM091)",
           desc: "เช็คอิน Peach MM091, ทานข้าวเย็น/ช้อป Duty Free ในสนามบิน • เครื่องออก 19:15 น. ถึงสุวรรณภูมิ 23:55 น.",
@@ -905,13 +988,60 @@
     statusEl.textContent = mapDate[jstParts] || "แตะที่แท็บแต่ละวันเพื่อเช็คเวลาและวิธีเดินทางแบบเรียลไทม์";
   }
 
+  function getJstNow() {
+    const now = new Date();
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Tokyo",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false
+    }).formatToParts(now).reduce((acc, p) => {
+      acc[p.type] = p.value;
+      return acc;
+    }, {});
+    const dateStr = `${parts.year}-${parts.month}-${parts.day}`;
+    const mins = parseInt(parts.hour, 10) * 60 + parseInt(parts.minute, 10);
+    return { dateStr, mins };
+  }
+
+  function toMins(hhmm) {
+    const [h, m] = hhmm.split(":").map(Number);
+    return h * 60 + m;
+  }
+
+  function getStopStatus(dayDate, stop, jstNow) {
+    if (jstNow.dateStr > dayDate) {
+      return { key: "passed", label: "✓ ผ่านแล้ว" };
+    }
+    if (jstNow.dateStr < dayDate) {
+      return { key: "scheduled", label: "⏳ รอดำเนินการ" };
+    }
+    const startM = toMins(stop.start);
+    const endM = toMins(stop.end);
+    if (jstNow.mins > endM) {
+      return { key: "passed", label: "✓ ผ่านแล้ว" };
+    }
+    if (jstNow.mins >= startM && jstNow.mins <= endM) {
+      return { key: "active-now", label: "🟢 กำลังดำเนินการตอนนี้" };
+    }
+    const diff = startM - jstNow.mins;
+    if (diff > 0 && diff <= 45) {
+      return { key: "upcoming", label: `🟠 กำลังจะถึงคิว (อีก ${diff} นาที)` };
+    }
+    return { key: "scheduled", label: "⏳ รอดำเนินการ" };
+  }
+
   function renderDay(dayKey) {
     const day = TRIP_DATA[dayKey];
-    const checks = loadChecks();
+    const jstNow = getJstNow();
     const dayView = document.getElementById("day-view");
 
-    const doneCount = day.stops.filter(s => checks[s.id]).length;
-    const pct = Math.round((doneCount / day.stops.length) * 100);
+    const statuses = day.stops.map(s => getStopStatus(day.date, s, jstNow));
+    const passedCount = statuses.filter(st => st.key === "passed").length;
+    const pct = Math.round((passedCount / day.stops.length) * 100);
 
     dayView.innerHTML = `
       <div class="alert-box ${dayKey === 'day3' || dayKey === 'day5' ? 'red' : ''}">
@@ -919,22 +1049,19 @@
       </div>
       <div class="progress-wrap">
         <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
-        <div class="progress-text">ทำแล้ว ${doneCount} / ${day.stops.length} จุด (${pct}%)</div>
+        <div class="progress-text">ความคืบหน้าอัตโนมัติ: ${passedCount} / ${day.stops.length} จุด (${pct}%)</div>
       </div>
       <div class="timeline">
-        ${day.stops.map(stop => {
-          const isDone = !!checks[stop.id];
+        ${day.stops.map((stop, idx) => {
+          const st = statuses[idx];
           return `
-            <article class="stop-card ${isDone ? 'done' : ''}" id="card-${stop.id}">
+            <article class="stop-card ${st.key}" id="card-${stop.id}">
               <div class="stop-top">
                 <div>
                   <span class="time-pill">🕒 ${stop.time}</span>
                   <span class="block-tag">${stop.block}</span>
                 </div>
-                <label class="check-label">
-                  <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleStop('${stop.id}', '${dayKey}')" />
-                  เสร็จแล้ว
-                </label>
+                <span class="status-badge ${st.key}">${st.label}</span>
               </div>
               <div class="stop-title">${stop.title}</div>
               <div class="stop-desc">${stop.desc}</div>
@@ -963,13 +1090,6 @@
       </label>
     `).join("");
   }
-
-  window.toggleStop = function(id, dayKey) {
-    const checks = loadChecks();
-    checks[id] = !checks[id];
-    saveChecks(checks);
-    renderDay(dayKey);
-  };
 
   window.togglePrep = function(id) {
     const checks = loadChecks();
@@ -1021,10 +1141,23 @@
     showView(btn.dataset.view);
   });
 
-  // Init
+  // Init: auto-select today's date in Japan (Dec 20-24, 2026) or default to day1
+  const dateToTab = {
+    "2026-12-20": "day1",
+    "2026-12-21": "day2",
+    "2026-12-22": "day3",
+    "2026-12-23": "day4",
+    "2026-12-24": "day5"
+  };
+  currentTab = dateToTab[getJstNow().dateStr] || "day1";
   updateClock();
+  showView(currentTab);
   setInterval(updateClock, 1000);
-  renderDay("day1");
+  setInterval(() => {
+    if (currentTab.startsWith("day") && !document.getElementById("day-view").classList.contains("section-hidden")) {
+      renderDay(currentTab);
+    }
+  }, 30000);
 </script>
 </body>
 </html>
