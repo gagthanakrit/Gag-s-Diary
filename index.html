@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ทริปญี่ปุ่น" />
+  <meta name="theme-color" content="#1B2A4A" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>ทริปญี่ปุ่น เกียวโต – นารา – โกเบ – โอซาก้า | 20–24 ธ.ค. 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --card: #FFFFFF;
+      --navy: #1B2A4A;
+      --navy-light: #2B3F6B;
+      --red: #C83E37;
+      --red-soft: #FDECEA;
+      --gold: #D99B26;
+      --gold-soft: #FEF6E6;
+      --green: #1F7A53;
+      --green-soft: #E8F6EF;
+      --text: #1E2430;
+      --muted: #5F6B7C;
+      --border: #E6E0D4;
+      --shadow: 0 4px 16px rgba(27, 42, 74, 0.07);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: calc(64px + env(safe-area-inset-bottom));
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #273D68 100%);
+      color: #fff;
+      padding: max(24px, calc(16px + env(safe-area-inset-top))) 16px 20px;
+      border-bottom: 4px solid var(--red);
+    }
+    .hero-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.14);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+    .hero-sub {
+      font-size: 0.9rem;
+      color: #D7E0F0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* Live JST Clock Bar */
+    .live-bar {
+      max-width: 960px;
+      margin: 14px auto 0;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+    }
+    .header-actions {
+      max-width: 960px;
+      margin: 10px auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .header-btn {
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+    }
+    .header-btn:hover {
+      background: rgba(255,255,255,0.24);
+    }
+    .header-btn.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+    .clock-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+    .dot-live {
+      width: 9px; height: 9px;
+      background: #4ADE80;
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.28);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Navigation Tabs */
+    .tabs {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 247, 242, 0.94);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x proximity;
+      padding: 10px 0 10px;
+      margin: -6px 0 12px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 0 0 auto;
+      scroll-snap-align: start;
+      min-height: 48px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: left;
+    }
+    .tab-btn span {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+      box-shadow: var(--shadow);
+    }
+    .tab-btn.active span {
+      color: #CBD5E1;
+    }
+
+    /* Alert / Banner */
+    .alert-box {
+      background: var(--gold-soft);
+      border-left: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
+    .alert-box.red {
+      background: var(--red-soft);
+      border-left-color: var(--red);
+    }
+    .alert-box.green {
+      background: var(--green-soft);
+      border-left-color: var(--green);
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .progress-track {
+      flex: 1;
+      height: 10px;
+      background: #ECE7DC;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--green);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .progress-text {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    /* Timeline Cards */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .stop-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+    .stop-card.done {
+      opacity: 0.68;
+      border-color: #B7DEC9;
+      background: #FAFDFB;
+    }
+    .stop-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .time-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--red);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .block-tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: #EDF1F8;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--green);
+      cursor: pointer;
+      user-select: none;
+    }
+    .check-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--green);
+      cursor: pointer;
+    }
+    .stop-title {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .stop-desc {
+      font-size: 0.92rem;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    .stop-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #F7F5F0;
+      color: var(--navy);
+    }
+    .btn:hover { background: #EFECE4; }
+    .btn-map {
+      background: #EEF4FF;
+      border-color: #C9DAFF;
+      color: #1D4ED8;
+    }
+    .btn-map:hover { background: #E0ECFF; }
+
+    .transit-drawer {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.88rem;
+      color: var(--text);
+      display: none;
+    }
+    .transit-drawer.open { display: block; }
+    .fare-chip {
+      display: inline-block;
+      background: var(--green-soft);
+      color: var(--green);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-top: 6px;
+    }
+
+    /* Info Grid Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .info-card h3 {
+      font-size: 1rem;
+      color: var(--navy);
+      margin-bottom: 10px;
+      border-bottom: 2px solid #F0ECE3;
+      padding-bottom: 6px;
+    }
+    .info-list {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+    .info-list li {
+      padding: 6px 0;
+      border-bottom: 1px solid #F5F2EB;
+    }
+    .info-list li:last-child { border-bottom: none; }
+
+    /* Phrase Card */
+    .phrase-box {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+    .phrase-jp {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: 2px;
+    }
+    .phrase-th {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th {
+      background: #F4F0E8;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .section-hidden { display: none; }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.25rem; }
+      .stop-top { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">🇯🇵 แผนเที่ยวญี่ปุ่น (v2 Master Plan)</div>
+    <h1>เกียวโต – นารา – โกเบ – โอซาก้า</h1>
+    <div class="hero-sub">
+      <span>📅 20–24 ธ.ค. 2026 (5 วัน 4 คืน)</span>
+      <span>👥 ผู้ใหญ่ 4 ท่าน</span>
+    </div>
+    <div class="live-bar">
+      <div class="clock-box">
+        <span class="dot-live"></span>
+        <span>เวลาญี่ปุ่นตอนนี้ (JST): <span id="jst-clock">--:--:--</span></span>
+      </div>
+      <div id="live-status-text" style="color:#FDE68A; font-weight:500;">
+        เลือกแท็บวันด้านล่างเพื่อดูเวลาเข้า-ออกและวิธีเดินทาง
+      </div>
+    </div>
+    <div class="header-actions" id="header-actions">
+      <button class="header-btn" type="button" data-view="info">✈️ เที่ยวบิน & โรงแรม</button>
+      <button class="header-btn" type="button" data-view="budget">💰 งบประมาณ & การจ่ายเงิน</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <nav class="tabs" id="nav-tabs">
+    <button class="tab-btn active" data-tab="day1">วันที่ 1<span>อา. 20 ธ.ค. • อุจิ & กิออน</span></button>
+    <button class="tab-btn" data-tab="day2">วันที่ 2<span>จ. 21 ธ.ค. • เที่ยวเกียวโต</span></button>
+    <button class="tab-btn" data-tab="day3">วันที่ 3<span>อ. 22 ธ.ค. • นารา → โอซาก้า</span></button>
+    <button class="tab-btn" data-tab="day4">วันที่ 4<span>พ. 23 ธ.ค. • โกเบ & เนื้อโกเบ</span></button>
+    <button class="tab-btn" data-tab="day5">วันที่ 5<span>พฤ. 24 ธ.ค. • ช้อป & กลับไทย</span></button>
+  </nav>
+
+  <!-- Dynamic Day Content -->
+  <section id="day-view"></section>
+
+  <!-- Info Tab -->
+  <section id="info-view" class="section-hidden">
+    <div class="grid-2">
+      <div class="info-card">
+        <h3>✈️ เที่ยวบิน (Peach Airline — Airbus A321LR)</h3>
+        <ul class="info-list">
+          <li><strong>ขาไป (MM092) — อา. 20 ธ.ค. 2026:</strong><br>สุวรรณภูมิ (BKK) <code>01:10</code> → คันไซ T2 (KIX) <code>08:45</code> (5 ชม. 35 นาที)<br><strong>ที่นั่ง:</strong> <code>18A</code>, <code>18B</code>, <code>18C</code>, <code>18D</code> (4 ที่นั่งติดกัน)</li>
+          <li><strong>ขากลับ (MM091) — พฤ. 24 ธ.ค. 2026:</strong><br>คันไซ T2 (KIX) <code>19:15</code> → สุวรรณภูมิ (BKK) <code>23:55</code> (6 ชม. 40 นาที)<br><strong>ที่นั่ง:</strong> <code>6C</code>, <code>6D</code>, <code>6E</code>, <code>6F</code> (4 ที่นั่งติดกัน)</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <h3>🏨 โรงแรมที่พัก (4 คืน)</h3>
+        <ul class="info-list">
+          <li><strong>คืนที่ 1–2 (20–22 ธ.ค.) เกียวโต:</strong><br><strong>The M's Kyoto Hotel</strong><br>📍 ใกล้สถานี Kyoto Station ทางออก <strong>Hachijo East Exit (八条東口)</strong> เดิน 4–5 นาที<br><a class="btn btn-map" style="margin-top:6px" target="_blank" href="https://www.google.com/maps/search/?api=1&query=The+M%27s+Kyoto+Hotel">🗺️ เปิดแผนที่ The M's Kyoto</a></li>
+          <li><strong>คืนที่ 3–4 (22–24 ธ.ค.) โอซาก้า:</strong><br><strong>Quintessa Hotel Osaka Shinsaibashi</strong><br>📍 ใกล้สถานี Shinsaibashi ทางออก <strong>Exit 4-B หรือ Exit 6</strong> เดิน 5 นาที (เช็คเอาท์ 24 ธ.ค. ไม่เกิน <code>14:00</code>)<br><a class="btn btn-map" style="margin-top:6px" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Quintessa+Hotel+Osaka+Shinsaibashi">🗺️ เปิดแผนที่ Quintessa Osaka</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h3>🗣️ ประโยคภาษาญี่ปุ่นเอาไว้เปิดให้พนักงานดู (สำหรับครอบครัว)</h3>
+      <div class="phrase-box">
+        <div class="phrase-th">1. ฝากส่งกระเป๋าแบบวันเดียวถึงโรงแรม Quintessa โอซาก้า (เช้าวันที่ 22 ธ.ค.):</div>
+        <div class="phrase-jp">本日中に大阪のホテル（クインテッサホテル大阪心斎橋）へ荷物を送りたいです。</div>
+      </div>
+      <div class="phrase-box">
+        <div class="phrase-th">2. ไปร้านอาหาร 4 ท่านครับ/ค่ะ:</div>
+        <div class="phrase-jp">大人4名です。(Otona yon-mei desu.)</div>
+      </div>
+      <div class="phrase-box">
+        <div class="phrase-th">3. ขอใช้ลิฟต์ / ทางออกที่มีลิฟต์อยู่ทางไหนครับ/ค่ะ (สำหรับคุณพ่อคุณแม่):</div>
+        <div class="phrase-jp">エレベーターはどこですか？ (Erebētā wa doko desu ka?)</div>
+      </div>
+      <div class="phrase-box">
+        <div class="phrase-th">4. จ่ายด้วยบัตร IC (ICOCA / Suica) หรือบัตรเครดิตได้ไหมครับ/ค่ะ:</div>
+        <div class="phrase-jp">ICカード、またはクレジットカードは使えますか？</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Budget Tab -->
+  <section id="budget-view" class="section-hidden">
+    <div class="alert-box green">
+      <strong>💡 สรุปการเตรียมเงิน (ไม่รวมค่าตั๋วเครื่องบินและค่าโรงแรมที่จ่ายล่วงหน้าแล้ว):</strong><br>
+      รวมค่าใช้จ่ายหน้างานสำหรับผู้ใหญ่ 4 ท่าน ประมาณ <strong>¥180,000 – ¥225,000</strong> (เฉลี่ยคนละ ~¥45,000 – ¥56,250)
+    </div>
+
+    <div class="grid-2">
+      <div class="info-card">
+        <h3>💳 แบ่งเงิน 3 กระเป๋า (เตรียมตามนี้ได้เลย)</h3>
+        <ul class="info-list">
+          <li><strong>1. บัตร IC Card (4 ใบ / 4 คน):</strong><br>เติมคนละ <strong>¥10,000</strong> (รวม <strong>¥40,000</strong>)<br><small style="color:var(--muted)">ใช้จริง ~¥8,700–¥9,300/คน เหลือใช้ซื้อของใน 7-Eleven / Lawson / สนามบินได้</small></li>
+          <li><strong>2. เงินสด (แบ่งถือ 2 คน):</strong><br>• <strong>คนที่ 1: ¥20,000</strong><br>• <strong>คนที่ 2: ¥15,000 – ¥20,000</strong><br><small style="color:var(--muted)">ใช้จ่ายค่าเข้าวัด (เงินสดล้วน), ขนมเซมเบ้นารา, ตลาดนิชิกิ, สตรีทฟู้ด, Hakugintei (เงินสด)</small></li>
+          <li><strong>3. บัตร YouTrip (ผู้ถือบัตรหลัก):</strong><br>เติมไว้ประมาณ <strong>¥105,000 – ¥145,000</strong> (แนะนำกลางๆ <strong>~¥120,000</strong>)<br><small style="color:var(--muted)">ใช้รูด Steakland โกเบ, ร้านอาหารนั่งทาน, กระเช้า Nunobiki, ค่าส่งกระเป๋าวันที่ 3, ช้อปปิ้ง & ข้าวเย็นสนามบิน</small></li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <h3>🧾 ตารางค่าเดินทาง IC Card รายวัน (ต่อ 1 ท่าน)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>วัน</th><th>เส้นทางหลัก</th><th>ประมาณ/คน</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>วันที่ 1</td><td>อุจิ, กิออน (ไม่รวมตั๋ว Haruka)</td><td>~¥810</td></tr>
+              <tr><td>วันที่ 2</td><td>อินาริ, อาราชิยามะ, คิโยมิซุ, นิชิกิ</td><td>~¥1,460</td></tr>
+              <tr><td>วันที่ 3</td><td>เกียวโต → นารา → ชินไซบาชิ</td><td>~¥1,630</td></tr>
+              <tr><td>วันที่ 4</td><td>ชินไซบาชิ ↔ โกเบ + รถไฟใต้ดิน</td><td>~¥1,730</td></tr>
+              <tr><td>วันที่ 5</td><td>ไป KIX (+¥380 ถ้าแวะ Hakugintei)</td><td>~¥1,160–¥1,540</td></tr>
+              <tr><th>รวม 5 วัน</th><th>เติม IC Card คนละ ¥8,500–¥9,000 ก็พอ</th><th>~¥6,790–¥7,170</th></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h3>✅ เช็คลิสต์เตรียมตัวก่อนบิน (ติ๊กเก็บไว้ได้ในเครื่อง)</h3>
+      <div id="prep-checklist" style="display:flex; flex-direction:column; gap:8px; margin-top:8px;"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+  const TRIP_DATA = {
+    day1: {
+      title: "วันที่ 1 — อาทิตย์ 20 ธ.ค. 2026: ถึงสนามบินคันไซ → เกียวโต → อุจิ → กิออน",
+      alert: "💡 วันแรกบินไฟลท์ดึก ถึง 08:45 — เน้นฝากกระเป๋าที่โรงแรมก่อน แล้วไปเดินชิลที่เมืองชาเขียวอุจิ กลับโรงแรมพักผ่อนไม่ดึกครับ",
+      stops: [
+        {
+          id: "d1_1",
+          time: "08:45 – 09:45",
+          block: "เช้า",
+          title: "ลงเครื่อง KIX Terminal 2 & นั่งรถบัสฟรีไป Terminal 1",
+          desc: "ผ่าน ตม. รับกระเป๋า แล้วเดินออกมานั่งรถชัทเทิลบัสฟรีไป อาคาร 1 (สถานีรถไฟ Kansai Airport)",
+          map: "https://www.google.com/maps/search/?api=1&query=Kansai+International+Airport+Terminal+2",
+          transit: "รถ Shuttle Bus ฟรีระหว่าง T2 → T1 ใช้เวลา 7–10 นาที",
+          fare: "ฟรี"
+        },
+        {
+          id: "d1_2",
+          time: "10:00 – 11:20",
+          block: "เช้า",
+          title: "นั่ง JR Haruka ตรงเข้าสถานีเกียวโต (ไม่ต้องเปลี่ยนขบวน)",
+          desc: "ขึ้นรถไฟด่วน JR Haruka Limited Express จากสนามบินตรงถึงสถานี Kyoto มีที่วางกระเป๋าใหญ่และที่นั่งสบาย",
+          map: "https://www.google.com/maps/search/?api=1&query=Kyoto+Station",
+          transit: "JR Haruka Limited Express ตรงจาก Kansai Airport → Kyoto Station (75–80 นาที, 0 ต่อรถ)",
+          fare: "ตั๋ว Haruka ~¥2,200–¥2,700 / คน (จองผ่าน Klook/JR-WEST)"
+        },
+        {
+          id: "d1_3",
+          time: "11:30 – 12:00",
+          block: "เที่ยง",
+          title: "ฝากกระเป๋าที่ The M's Kyoto Hotel",
+          desc: "ออกทาง Hachijo East Exit (八条東口) เดิน 4–5 นาทีถึงโรงแรม ฝากกระเป๋าไว้ก่อนเช็คอินบ่าย",
+          map: "https://www.google.com/maps/search/?api=1&query=The+M%27s+Kyoto+Hotel",
+          transit: "เดินจากสถานี Kyoto ทางออก Hachijo East Exit ประมาณ 400 เมตร",
+          fare: "เดิน"
+        },
+        {
+          id: "d1_4",
+          time: "12:40 – 15:45",
+          block: "บ่าย",
+          title: "เมืองอุจิ (Uji): ทานมื้อเที่ยง + วัดเบียวโดอิน + ถนนชาเขียว",
+          desc: "นั่งรถไฟ JR ไปอุจิ ทานมื้อเที่ยงแถวสถานี เดินเล่นถนน Byodoin Omotesando และเข้าชมวัดเบียวโดอิน (ค่าเข้า ¥700)",
+          map: "https://www.google.com/maps/search/?api=1&query=Byodoin+Temple+Uji",
+          transit: "JR Nara Line (Rapid/Local) จาก Kyoto (12:15) → JR Uji (12:40) แล้วเดิน 10–15 นาที",
+          fare: "IC Card ¥240 / คน"
+        },
+        {
+          id: "d1_5",
+          time: "16:30 – 19:30",
+          block: "เย็น",
+          title: "ย่านกิออน (Gion), ศาลเจ้ายาซากะ & มื้อเย็น",
+          desc: "เดินข้ามสะพานแม่น้ำอุจิไปขึ้นรถไฟสาย Keihan เข้าเมืองเกียวโต ชมศาลเจ้ายาซากะยามค่ำ และทานมื้อเย็นย่านกิออน",
+          map: "https://www.google.com/maps/search/?api=1&query=Yasaka+Shrine+Kyoto",
+          transit: "Keihan Uji Line (15:50) → เปลี่ยนขบวนที่ Chushojima → Keihan Main Line ลง Gion-Shijo (16:30)",
+          fare: "IC Card ~¥340 / คน"
+        },
+        {
+          id: "d1_6",
+          time: "19:35 – 20:05",
+          block: "ค่ำ",
+          title: "กลับโรงแรม The M's Kyoto Hotel พักผ่อน",
+          desc: "นั่งรถบัสสาย 206 ตรงกลับสถานีเกียวโต (หรือรถไฟ Keihan + JR) แล้วเดินกลับโรงแรม",
+          map: "https://www.google.com/maps/search/?api=1&query=The+M%27s+Kyoto+Hotel",
+          transit: "Kyoto City Bus #206 จากป้าย Gion → Kyoto Station (20–25 นาที)",
+          fare: "IC Card ¥230 / คน"
+        }
+      ]
+    },
+    day2: {
+      title: "วันที่ 2 — จันทร์ 21 ธ.ค. 2026: เที่ยวไฮไลท์เกียวโตทั้งวัน",
+      alert: "⚠️ ตลาดนิชิกิ (Nishiki Market) ปิดประมาณ 17:00–18:00 น. ตามแผนนี้เราจะไปถึง 15:45 เดินชิมได้สบายครับ",
+      stops: [
+        {
+          id: "d2_1",
+          time: "07:00 – 08:30",
+          block: "เช้าตรู่",
+          title: "ศาลเจ้าฟูชิมิ อินาริ (เสาโทริอิสีแดง)",
+          desc: "ออกจากโรงแรม 06:45 ไปถึงเช้าคนน้อย อากาศดี เดินถ่ายรูปเท่าที่คุณพ่อคุณแม่สบาย",
+          map: "https://www.google.com/maps/search/?api=1&query=Fushimi+Inari+Taisha+Kyoto",
+          transit: "JR Nara Line (ขบวน Local เท่านั้น!) จาก Kyoto (06:53) → JR Inari (06:58) ออกสถานีเจอหน้าศาลเจ้าเลย",
+          fare: "IC Card ¥150 / คน"
+        },
+        {
+          id: "d2_2",
+          time: "09:10 – 12:20",
+          block: "สาย–เที่ยง",
+          title: "ป่าไผ่อาราชิยามะ (Arashiyama) + มื้อเที่ยง",
+          desc: "นั่งรถไฟย้อนกลับ Kyoto แล้วต่อสาย Sagano ไปอาราชิยามะ เดินชมป่าไผ่ สะพานโทเก็ตสึเคียว และทานมื้อเที่ยง",
+          map: "https://www.google.com/maps/search/?api=1&query=Arashiyama+Bamboo+Grove+Kyoto",
+          transit: "JR Inari → Kyoto (5 นาที) → ต่อ JR Sagano Line ลง JR Saga-Arashiyama (16 นาที) แล้วเดิน 10 นาที",
+          fare: "IC Card ¥390 / คน"
+        },
+        {
+          id: "d2_3",
+          time: "13:20 – 15:20",
+          block: "บ่าย",
+          title: "วัดน้ำใส คิโยมิซุเดระ (Kiyomizu-dera) & ถนนซันเน็นซากะ",
+          desc: "เข้าชมวัดน้ำใส (ค่าเข้า ¥500) แล้วเดินลงเนินชมร้านค้าโบราณซันเน็นซากะ / นิเน็นซากะ",
+          map: "https://www.google.com/maps/search/?api=1&query=Kiyomizu-dera+Kyoto",
+          transit: "JR Saga-Arashiyama → Kyoto (16 นาที) → ต่อ Kyoto City Bus #206 / #86 / #100 ลงป้าย Gojo-zaka หรือ Kiyomizu-michi",
+          fare: "IC Card ¥470 / คน (รถไฟ+บัส)"
+        },
+        {
+          id: "d2_4",
+          time: "15:45 – 17:15",
+          block: "บ่ายแก่",
+          title: "ตลาดนิชิกิ (Nishiki Market)",
+          desc: "เดินชิมของอร่อยเกียวโต (ต้องถึงก่อน 17:00–18:00 ร้านเริ่มทยอยปิด)",
+          map: "https://www.google.com/maps/search/?api=1&query=Nishiki+Market+Kyoto",
+          transit: "เดินลงมาที่ป้าย Kiyomizu-michi ขึ้น Kyoto City Bus #207 ลงป้าย Shijo-Takakura (15 นาที)",
+          fare: "IC Card ¥230 / คน"
+        },
+        {
+          id: "d2_5",
+          time: "17:30 – 19:10",
+          block: "เย็น",
+          title: "มื้อเย็นแถวสถานี Kyoto → กลับโรงแรมเก็บกระเป๋า",
+          desc: "ทานข้าวเย็นใกล้สถานีเกียวโต (มีร้านอาหารเยอะ เดินง่าย) แล้วเดินกลับโรงแรมเตรียมกระเป๋าสำหรับส่งไปโอซาก้าพรุ่งนี้เช้า",
+          map: "https://www.google.com/maps/search/?api=1&query=Kyoto+Station",
+          transit: "รถไฟใต้ดิน Karasuma Line จากสถานี Shijo → สถานี Kyoto (4 นาที)",
+          fare: "IC Card ¥220 / คน"
+        }
+      ]
+    },
+    day3: {
+      title: "วันที่ 3 — อังคาร 22 ธ.ค. 2026: ส่งกระเป๋า → นารา → โอซาก้า",
+      alert: "🧳 สำคัญมาก! ต้องเอากระเป๋าเดินทางลงมาฝากส่งแบบ Same-Day Delivery ที่ล็อบบี้ก่อน 08:30–09:00 น. เพื่อให้กระเป๋าถึงโรงแรม Quintessa โอซาก้าในเย็นวันนี้",
+      stops: [
+        {
+          id: "d3_1",
+          time: "ก่อน 08:30",
+          block: "เช้า",
+          title: "เช็คเอาท์ The M's Kyoto & ส่งกระเป๋าไปโอซาก้า",
+          desc: "ส่งกระเป๋า 4 ใบแบบ Same-Day Delivery ไปรอที่ Quintessa Hotel Osaka Shinsaibashi จะได้เที่ยวนาราแบบตัวปลิว",
+          map: "https://www.google.com/maps/search/?api=1&query=The+M%27s+Kyoto+Hotel",
+          transit: "ติดต่อเคาน์เตอร์โรงแรม / บริการ Same-day courier ก่อน 08:30–09:00 น.",
+          fare: "~¥2,000–¥2,500 / ใบ (YouTrip)"
+        },
+        {
+          id: "d3_2",
+          time: "08:45 – 14:30",
+          block: "เช้า–บ่าย",
+          title: "สวนนารา, วัดโทไดจิ (หลวงพ่อโต) & มื้อเที่ยง",
+          desc: "นั่งรถไฟ Kintetsu ตรงจากเกียวโตถึงนารา ให้อาหารกวาง (ขนมเซมเบ้ ¥200 เงินสด), ชมวัดโทไดจิ (¥800), ทานมื้อเที่ยงแถวถนน Higashimuki",
+          map: "https://www.google.com/maps/search/?api=1&query=Todai-ji+Temple+Nara",
+          transit: "Kintetsu Kyoto Line (Express ไม่ต้องเสียค่าจองที่นั่ง) จาก Kyoto (08:45) → Kintetsu-Nara (09:30)",
+          fare: "IC Card ¥760 / คน"
+        },
+        {
+          id: "d3_3",
+          time: "14:40 – 15:45",
+          block: "บ่าย",
+          title: "นั่งรถไฟตรงเข้านัมบะ → เช็คอิน Quintessa Hotel",
+          desc: "นั่ง Kintetsu Rapid Express ตรงเข้า Osaka-Namba ต่อใต้ดิน 1 ป้ายถึง Shinsaibashi ออก Exit 4-B หรือ Exit 6 เดิน 5 นาทีถึงโรงแรม",
+          map: "https://www.google.com/maps/search/?api=1&query=Quintessa+Hotel+Osaka+Shinsaibashi",
+          transit: "Kintetsu Nara Line (Rapid Express) ตรงเข้า Osaka-Namba (40 นาที) + Midosuji Line 1 ป้ายถึง Shinsaibashi",
+          fare: "IC Card ¥870 / คน (¥680+¥190)"
+        },
+        {
+          id: "d3_4",
+          time: "17:30 – 20:45",
+          block: "เย็น–ค่ำ",
+          title: "มื้อเย็น & เดินเล่นโดทงโบริ / ชินไซบาชิ",
+          desc: "เดินจากโรงแรม 5–10 นาที ชิมอาหารโอซาก้า ถ่ายรูปป้ายกูลิโกะ ช้อปปิ้งถนนชินไซบาชิ (ตลาดคุโรมงปิดเย็นแล้ว เน้นโดทงโบริแทน)",
+          map: "https://www.google.com/maps/search/?api=1&query=Dotonbori+Osaka",
+          transit: "เดินเท้าจาก Quintessa Hotel (5–10 นาที)",
+          fare: "เดิน"
+        }
+      ]
+    },
+    day4: {
+      title: "วันที่ 4 — พุธ 23 ธ.ค. 2026: เที่ยวโกเบ (Kobe Day Trip)",
+      alert: "🥩 ร้าน Steakland Kobe เปิด 11:00 น. — แนะนำออกจากโรงแรม 09:50 น. เพื่อไปต่อคิวรอบแรก 10:50 น. จะได้ทานเลยไม่ต้องรอนาน",
+      stops: [
+        {
+          id: "d4_1",
+          time: "09:50 – 10:45",
+          block: "เช้า",
+          title: "เดินทางจากชินไซบาชิ → เมืองโกเบ (Sannomiya)",
+          desc: "นั่งใต้ดินไป Umeda แล้วต่อรถไฟ JR Special Rapid หรือ Hankyu ไปลงสถานี Sannomiya",
+          map: "https://www.google.com/maps/search/?api=1&query=Kobe+Sannomiya+Station",
+          transit: "Midosuji Line (Shinsaibashi → Umeda 7 นาที) → Hankyu Limited Express (27 นาที, ไม่เสียค่าตั๋วเสริม) หรือ JR Special Rapid (21 นาที)",
+          fare: "IC Card ¥570–¥660 / คน"
+        },
+        {
+          id: "d4_2",
+          time: "10:50 – 12:15",
+          block: "เที่ยง",
+          title: "ทานเนื้อโกเบที่ Steakland Kobe (เปิด 11:00)",
+          desc: "เดินจากสถานี Sannomiya 3–5 นาที รอหน้าร้าน 10:50 เพื่อเข้าทานรอบแรก (จ่ายด้วย YouTrip ได้)",
+          map: "https://www.google.com/maps/search/?api=1&query=Steakland+Kobe",
+          transit: "เดิน 3–5 นาทีจากสถานี Kobe-Sannomiya",
+          fare: "YouTrip ~¥5,000–¥7,000 / คน"
+        },
+        {
+          id: "d4_3",
+          time: "12:35 – 14:45",
+          block: "บ่าย",
+          title: "นั่งกระเช้าชมสวนสมุนไพรนุโนะบิกิ (Nunobiki Herb Gardens)",
+          desc: "นั่งกระเช้าขึ้นเขา ชมวิวเมืองโกเบและสวนดอกไม้แบบไม่ต้องเดินขึ้นเขาให้เหนื่อย (ค่ากระเช้าไป-กลับ ¥2,500)",
+          map: "https://www.google.com/maps/search/?api=1&query=Kobe+Nunobiki+Herb+Gardens",
+          transit: "Kobe Subway (Seishin-Yamate Line) 1 ป้าย Sannomiya → Shin-Kobe (2 นาที) เดิน 5 นาทีถึงสถานีกระเช้า",
+          fare: "IC Card ¥210 + กระเช้า ¥2,500 (YouTrip)"
+        },
+        {
+          id: "d4_4",
+          time: "15:20 – 17:00",
+          block: "บ่ายแก่",
+          title: "ท่าเรือโกเบ (Meriken Park & Kobe Port Tower)",
+          desc: "นั่งกระเช้าลงมา กลับสถานี Motomachi แล้วเดินชิลริมอ่าวโกเบ ถ่ายรูปกับ Kobe Port Tower",
+          map: "https://www.google.com/maps/search/?api=1&query=Meriken+Park+Kobe",
+          transit: "Kobe Subway Shin-Kobe → Sannomiya (¥210) → JR/Hanshin 1 ป้ายลง Motomachi (¥130) เดินลงใต้ 10 นาที",
+          fare: "IC Card ~¥340 / คน"
+        },
+        {
+          id: "d4_5",
+          time: "17:15 – 20:15",
+          block: "เย็น–ค่ำ",
+          title: "นั่งรถไฟตรงกลับนัมบะ → มื้อเย็นชินไซบาชิ",
+          desc: "นั่งรถไฟสาย Hanshin Rapid Express จาก Motomachi ตรงเข้า Osaka-Namba ไม่ต้องเปลี่ยนรถที่ Umeda",
+          map: "https://www.google.com/maps/search/?api=1&query=Shinsaibashi+Osaka",
+          transit: "Hanshin Namba Line (Rapid Express) Motomachi → Osaka-Namba (40–45 นาที) + Midosuji 1 ป้ายถึง Shinsaibashi",
+          fare: "IC Card ¥610 / คน (¥420+¥190)"
+        }
+      ]
+    },
+    day5: {
+      title: "วันที่ 5 — พฤหัส 24 ธ.ค. 2026: ช้อปปิ้ง, ข้าวแกงกะหรี่ & บินกลับไทย",
+      alert: "⏰ ต้องเช็คเอาท์โรงแรม Quintessa ไม่เกิน 14:00 น.! ใครอยากทาน Hakugintei สาขาหลัก ให้ไปต่อคิว 11:15 น. เพื่อเข้ารอบแรก 11:45 น.",
+      stops: [
+        {
+          id: "d5_1",
+          time: "09:30 – 11:00",
+          block: "เช้า",
+          title: "ช้อปปิ้งเก็บตกย่านชินไซบาชิ / นัมบะ",
+          desc: "ซื้อของฝาก, ดองกี้, หรือชีสเค้กลุงริคุโระ (Uncle Rikuro's) แถวนัมบะ (เก็บกระเป๋าไว้ในห้องก่อนเช็คเอาท์)",
+          map: "https://www.google.com/maps/search/?api=1&query=Rikuro+Ojisan+no+Mise+Namba+Main+Store",
+          transit: "เดินเท้าจาก Quintessa Hotel",
+          fare: "เดิน"
+        },
+        {
+          id: "d5_2",
+          time: "11:15 – 12:30",
+          block: "เที่ยง",
+          title: "ข้าวแกงกะหรี่ Hakugintei สาขาหลัก (ตัวเลือก)",
+          desc: "ร้านเปิด 11:45 น. (รับเฉพาะเงินสด) นั่งใต้ดินจาก Shinsaibashi แค่ 1 ป้ายไปลง Honmachi ถึงก่อนเปิดได้ทานรอบแรก",
+          map: "https://www.google.com/maps/search/?api=1&query=Hakugintei+Awajimachi+Osaka",
+          transit: "Midosuji Line จาก Shinsaibashi → Honmachi (2 นาที) เดิน 5 นาที • ขากลับนั่งย้อน 1 ป้าย",
+          fare: "IC Card ¥380 ไป-กลับ / ข้าว ~¥1,200 เงินสด"
+        },
+        {
+          id: "d5_3",
+          time: "12:45 – 13:55",
+          block: "บ่าย",
+          title: "แพ็คของ & เช็คเอาท์ Quintessa Hotel (ก่อน 14:00)",
+          desc: "ตรวจเช็คสัมภาระและพาสปอร์ตให้ครบ เช็คเอาท์ก่อน 14:00 น.",
+          map: "https://www.google.com/maps/search/?api=1&query=Quintessa+Hotel+Osaka+Shinsaibashi",
+          transit: "เดิน 5 นาทีจากโรงแรมไปสถานี Shinsaibashi (ใช้ลิฟต์ที่ทางออกสถานี)",
+          fare: "เดิน"
+        },
+        {
+          id: "d5_4",
+          time: "14:00 – 15:20",
+          block: "บ่าย",
+          title: "เดินทางไปสนามบินคันไซ (KIX Terminal 2)",
+          desc: "นั่งใต้ดิน 1 ป้ายไป Namba แล้วต่อรถไฟ Nankai Airport Express ตรงถึงสนามบิน แล้วต่อบัสฟรีไป T2",
+          map: "https://www.google.com/maps/search/?api=1&query=Kansai+International+Airport+Terminal+2",
+          transit: "Midosuji Line (Shinsaibashi → Namba ¥190) → Nankai Airport Express (45 นาที ¥970) → รถบัสฟรี T1→T2 (7–10 นาที)",
+          fare: "IC Card ¥1,160 / คน"
+        },
+        {
+          id: "d5_5",
+          time: "15:20 – 19:15",
+          block: "เย็น–ค่ำ",
+          title: "เช็คอินสนามบิน ทานมื้อเย็น & บินกลับกรุงเทพฯ (MM091)",
+          desc: "เช็คอิน Peach MM091, ทานข้าวเย็น/ช้อป Duty Free ในสนามบิน • เครื่องออก 19:15 น. ถึงสุวรรณภูมิ 23:55 น.",
+          map: "https://www.google.com/maps/search/?api=1&query=Suvarnabhumi+Airport+Bangkok",
+          transit: "เที่ยวบิน Peach MM091 (ที่นั่ง 6C, 6D, 6E, 6F)",
+          fare: "YouTrip / IC Card ที่เหลือ"
+        }
+      ]
+    }
+  };
+
+  const PREP_ITEMS = [
+    { id: "p1", text: "โหลด/เติมบัตร IC Card (ICOCA / Suica / Apple Wallet) คนละ ¥10,000 (4 คน)" },
+    { id: "p2", text: "แลกเงินสดติดตัว: คนที่ 1 ¥20,000 + คนที่ 2 ¥15,000–¥20,000" },
+    { id: "p3", text: "เติมเงินเข้าบัตร YouTrip (~¥120,000) และเปิดใช้งานจ่ายต่างประเทศ" },
+    { id: "p4", text: "เช็คข้อมูลบริการส่งกระเป๋าแบบ Same-Day ที่เคาน์เตอร์ The M's Kyoto (สำหรับเช้าวันที่ 22 ธ.ค.)" },
+    { id: "p5", text: "กรอก Visit Japan Web ล่วงหน้าสำหรับทุกคน (QR Code ตม. & ศุลกากร)" },
+    { id: "p6", text: "เช็ค eSIM / Pocket WiFi และพาวเวอร์แบงค์ (ห้ามโหลดใต้เครื่อง)" }
+  ];
+
+  let currentTab = "day1";
+  const STORAGE_KEY = "suratanachaiboonlert_japan_2026_checks_v1";
+
+  function loadChecks() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+    catch { return {}; }
+  }
+  function saveChecks(data) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  }
+
+  function updateClock() {
+    const now = new Date();
+    const jstStr = new Intl.DateTimeFormat("th-TH", {
+      timeZone: "Asia/Tokyo",
+      weekday: "short",
+      day: "numeric",
+      month: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false
+    }).format(now);
+    document.getElementById("jst-clock").textContent = jstStr;
+
+    // Auto-detect if currently within Dec 20-24, 2026 JST
+    const jstParts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit", day: "2-digit"
+    }).format(now);
+    const mapDate = {
+      "2026-12-20": "วันนี้คือ วันที่ 1 (อา. 20 ธ.ค.) — ขอให้เดินทางปลอดภัยครับ!",
+      "2026-12-21": "วันนี้คือ วันที่ 2 (จ. 21 ธ.ค.) — เที่ยวเกียวโต!",
+      "2026-12-22": "วันนี้คือ วันที่ 3 (อ. 22 ธ.ค.) — อย่าลืมส่งกระเป๋าก่อน 08:30 น.!",
+      "2026-12-23": "วันนี้คือ วันที่ 4 (พ. 23 ธ.ค.) — กินเนื้อโกเบ 11:00 น.!",
+      "2026-12-24": "วันนี้คือ วันที่ 5 (พฤ. 24 ธ.ค.) — เช็คเอาท์ไม่เกิน 14:00 น.!"
+    };
+    const statusEl = document.getElementById("live-status-text");
+    statusEl.textContent = mapDate[jstParts] || "แตะที่แท็บแต่ละวันเพื่อเช็คเวลาและวิธีเดินทางแบบเรียลไทม์";
+  }
+
+  function renderDay(dayKey) {
+    const day = TRIP_DATA[dayKey];
+    const checks = loadChecks();
+    const dayView = document.getElementById("day-view");
+
+    const doneCount = day.stops.filter(s => checks[s.id]).length;
+    const pct = Math.round((doneCount / day.stops.length) * 100);
+
+    dayView.innerHTML = `
+      <div class="alert-box ${dayKey === 'day3' || dayKey === 'day5' ? 'red' : ''}">
+        <strong>${day.title}</strong><br>${day.alert}
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+        <div class="progress-text">ทำแล้ว ${doneCount} / ${day.stops.length} จุด (${pct}%)</div>
+      </div>
+      <div class="timeline">
+        ${day.stops.map(stop => {
+          const isDone = !!checks[stop.id];
+          return `
+            <article class="stop-card ${isDone ? 'done' : ''}" id="card-${stop.id}">
+              <div class="stop-top">
+                <div>
+                  <span class="time-pill">🕒 ${stop.time}</span>
+                  <span class="block-tag">${stop.block}</span>
+                </div>
+                <label class="check-label">
+                  <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleStop('${stop.id}', '${dayKey}')" />
+                  เสร็จแล้ว
+                </label>
+              </div>
+              <div class="stop-title">${stop.title}</div>
+              <div class="stop-desc">${stop.desc}</div>
+              <div class="stop-actions">
+                <a class="btn btn-map" href="${stop.map}" target="_blank" rel="noopener">🗺️ เปิด Google Maps</a>
+                <button class="btn" type="button" onclick="toggleTransit('${stop.id}')">🚆 วิธีเดินทางละเอียด</button>
+              </div>
+              <div class="transit-drawer" id="transit-${stop.id}">
+                <div><strong>การเดินทาง:</strong> ${stop.transit}</div>
+                <div class="fare-chip">ค่าใช้จ่าย: ${stop.fare}</div>
+              </div>
+            </article>
+          `;
+        }).join("")}
+      </div>
+    `;
+  }
+
+  function renderPrepChecklist() {
+    const checks = loadChecks();
+    const wrap = document.getElementById("prep-checklist");
+    wrap.innerHTML = PREP_ITEMS.map(item => `
+      <label class="check-label" style="color:var(--text); font-weight:500; padding:6px 0; border-bottom:1px solid #F3EFE6;">
+        <input type="checkbox" ${checks[item.id] ? 'checked' : ''} onchange="togglePrep('${item.id}')" />
+        <span>${item.text}</span>
+      </label>
+    `).join("");
+  }
+
+  window.toggleStop = function(id, dayKey) {
+    const checks = loadChecks();
+    checks[id] = !checks[id];
+    saveChecks(checks);
+    renderDay(dayKey);
+  };
+
+  window.togglePrep = function(id) {
+    const checks = loadChecks();
+    checks[id] = !checks[id];
+    saveChecks(checks);
+  };
+
+  window.toggleTransit = function(id) {
+    const el = document.getElementById(`transit-${id}`);
+    el.classList.toggle("open");
+  };
+
+  function showView(viewName) {
+    const dayView = document.getElementById("day-view");
+    const infoView = document.getElementById("info-view");
+    const budgetView = document.getElementById("budget-view");
+
+    dayView.classList.add("section-hidden");
+    infoView.classList.add("section-hidden");
+    budgetView.classList.add("section-hidden");
+
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".header-btn").forEach(b => b.classList.remove("active"));
+
+    if (viewName.startsWith("day")) {
+      document.querySelector(`.tab-btn[data-tab="${viewName}"]`)?.classList.add("active");
+      dayView.classList.remove("section-hidden");
+      renderDay(viewName);
+    } else if (viewName === "info") {
+      document.querySelector(`.header-btn[data-view="info"]`)?.classList.add("active");
+      infoView.classList.remove("section-hidden");
+    } else if (viewName === "budget") {
+      document.querySelector(`.header-btn[data-view="budget"]`)?.classList.add("active");
+      budgetView.classList.remove("section-hidden");
+      renderPrepChecklist();
+    }
+  }
+
+  document.getElementById("nav-tabs").addEventListener("click", (e) => {
+    const btn = e.target.closest(".tab-btn");
+    if (!btn) return;
+    currentTab = btn.dataset.tab;
+    showView(currentTab);
+  });
+
+  document.getElementById("header-actions").addEventListener("click", (e) => {
+    const btn = e.target.closest(".header-btn");
+    if (!btn) return;
+    showView(btn.dataset.view);
+  });
+
+  // Init
+  updateClock();
+  setInterval(updateClock, 1000);
+  renderDay("day1");
+</script>
+</body>
+</html>
