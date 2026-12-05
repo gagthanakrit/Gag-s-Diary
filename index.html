@@ -611,8 +611,8 @@
   <nav class="tabs" id="nav-tabs">
     <button class="tab-btn active" data-tab="day1">วันที่ 1<span>อา. 20 ธ.ค. • อุจิ & กิออน</span></button>
     <button class="tab-btn" data-tab="day2">วันที่ 2<span>จ. 21 ธ.ค. • เที่ยวเกียวโต</span></button>
-    <button class="tab-btn" data-tab="day3">วันที่ 3<span>อ. 22 ธ.ค. • นารา → โอซาก้า</span></button>
-    <button class="tab-btn" data-tab="day4">วันที่ 4<span>พ. 23 ธ.ค. • โกเบ & เนื้อโกเบ</span></button>
+    <button class="tab-btn" data-tab="day3">วันที่ 3<span>อ. 22 ธ.ค. • โกเบ → นารา → โอซาก้า</span></button>
+    <button class="tab-btn" data-tab="day4">วันที่ 4<span>พ. 23 ธ.ค. • วัดดารุมะ → Toyo</span></button>
     <button class="tab-btn" data-tab="day5">วันที่ 5<span>พฤ. 24 ธ.ค. • ช้อป & กลับไทย</span></button>
   </nav>
 
@@ -691,10 +691,10 @@
             <tbody>
               <tr><td>วันที่ 1</td><td>อุจิ, กิออน (ไม่รวมตั๋ว Haruka)</td><td>~¥810</td></tr>
               <tr><td>วันที่ 2</td><td>อินาริ, อาราชิยามะ, คิโยมิซุ, นิชิกิ</td><td>~¥1,460</td></tr>
-              <tr><td>วันที่ 3</td><td>เกียวโต → นารา → ชินไซบาชิ</td><td>~¥1,630</td></tr>
-              <tr><td>วันที่ 4</td><td>ชินไซบาชิ ↔ โกเบ + รถไฟใต้ดิน</td><td>~¥1,730</td></tr>
+              <tr><td>วันที่ 3</td><td>เกียวโต → โกเบ → นารา → ชินไซบาชิ</td><td>~¥2,660</td></tr>
+              <tr><td>วันที่ 4</td><td>วัดดารุมะ (Katsuo-ji) ↔ Kyobashi ↔ โอซาก้า</td><td>~¥2,400</td></tr>
               <tr><td>วันที่ 5</td><td>ไป KIX (+¥380 ถ้าแวะ Hakugintei)</td><td>~¥1,160–¥1,540</td></tr>
-              <tr><th>รวม 5 วัน</th><th>เติม IC Card คนละ ¥8,500–¥9,000 ก็พอ</th><th>~¥6,790–¥7,170</th></tr>
+              <tr><th>รวม 5 วัน</th><th>เติม IC Card คนละ ¥10,000 กำลังดี</th><th>~¥8,490–¥8,870</th></tr>
             </tbody>
           </table>
         </div>
@@ -858,53 +858,65 @@
     },
     day3: {
       date: "2026-12-22",
-      title: "วันที่ 3 — อังคาร 22 ธ.ค. 2026: ส่งกระเป๋า → นารา → โอซาก้า",
-      alert: "🧳 สำคัญมาก! ต้องเอากระเป๋าเดินทางลงมาฝากส่งแบบ Same-Day Delivery ที่ล็อบบี้ก่อน 08:30–09:00 น. เพื่อให้กระเป๋าถึงโรงแรม Quintessa โอซาก้าในเย็นวันนี้",
+      title: "วันที่ 3 — อังคาร 22 ธ.ค. 2026: ส่งกระเป๋า → เนื้อโกเบ → นารา → โอซาก้า",
+      alert: "🧳 ฝากส่งกระเป๋าที่ Crosta Kyoto (ชั้น B1F สถานี Kyoto) ก่อน 09:30 น. แล้วนั่ง JR ตรงไปกิน Steakland โกเบ 11:00 น. จากนั้นนั่งรถไฟตรงไปนารา (ถึงก่อนวัดโทไดจิปิด 16:30 น.)",
       stops: [
         {
           id: "d3_1",
-          time: "ก่อน 08:30",
-          start: "07:30",
-          end: "08:30",
+          time: "08:30 – 09:30",
+          start: "08:30",
+          end: "09:30",
           block: "เช้า",
           title: "เช็คเอาท์ The M's Kyoto & ส่งกระเป๋าไปโอซาก้า",
-          desc: "ส่งกระเป๋า 4 ใบแบบ Same-Day Delivery ไปรอที่ Quintessa Hotel Osaka Shinsaibashi จะได้เที่ยวนาราแบบตัวปลิว",
-          map: "https://www.google.com/maps/search/?api=1&query=The+M%27s+Kyoto+Hotel",
-          transit: "ติดต่อเคาน์เตอร์โรงแรม / บริการ Same-day courier ก่อน 08:30–09:00 น.",
-          fare: "~¥2,000–¥2,500 / ใบ (YouTrip)"
+          desc: "ฝากกระเป๋า 4 ใบที่ Crosta Kyoto (ชั้น B1F สถานี Kyoto) แบบ Same-Day Delivery ไปรอที่ Quintessa Hotel Osaka Shinsaibashi",
+          map: "https://www.google.com/maps/search/?api=1&query=Kyoto+Station",
+          transit: "เดิน 4–5 นาทีจากโรงแรมไปเคาน์เตอร์ Crosta Kyoto ชั้น B1F สถานี Kyoto",
+          fare: "~¥2,500 / ใบ (YouTrip)"
         },
         {
           id: "d3_2",
-          time: "08:45 – 14:30",
-          start: "08:45",
-          end: "14:30",
-          block: "เช้า–บ่าย",
-          title: "สวนนารา, วัดโทไดจิ (หลวงพ่อโต) & มื้อเที่ยง",
-          desc: "นั่งรถไฟ Kintetsu ตรงจากเกียวโตถึงนารา ให้อาหารกวาง (ขนมเซมเบ้ ¥200 เงินสด), ชมวัดโทไดจิ (¥800), ทานมื้อเที่ยงแถวถนน Higashimuki",
-          map: "https://www.google.com/maps/search/?api=1&query=Todai-ji+Temple+Nara",
-          transit: "Kintetsu Kyoto Line (Express ไม่ต้องเสียค่าจองที่นั่ง) จาก Kyoto (08:45) → Kintetsu-Nara (09:30)",
-          fare: "IC Card ¥760 / คน"
+          time: "09:45 – 12:15",
+          start: "09:45",
+          end: "12:15",
+          block: "เช้า–เที่ยง",
+          title: "นั่ง JR ตรงไปโกเบ → ทานเนื้อโกเบ Steakland (เปิด 11:00)",
+          desc: "ถึงสถานี Sannomiya ~10:40 น. เดิน 3–5 นาทีไปต่อคิวรอบแรก 11:00 น. ที่ Steakland Kobe",
+          map: "https://www.google.com/maps/search/?api=1&query=Steakland+Kobe",
+          transit: "JR Kyoto Line (Special Rapid) ตรงจาก Kyoto → JR Sannomiya (52 นาที, 0 ต่อรถ)",
+          fare: "IC Card ¥1,110 + ค่าอาหาร YouTrip ~¥5,000–¥7,000/คน"
         },
         {
           id: "d3_3",
-          time: "14:40 – 15:45",
-          start: "14:40",
-          end: "15:45",
+          time: "12:30 – 16:30",
+          start: "12:30",
+          end: "16:30",
           block: "บ่าย",
-          title: "นั่งรถไฟตรงเข้านัมบะ → เช็คอิน Quintessa Hotel",
-          desc: "นั่ง Kintetsu Rapid Express ตรงเข้า Osaka-Namba ต่อใต้ดิน 1 ป้ายถึง Shinsaibashi ออก Exit 4-B หรือ Exit 6 เดิน 5 นาทีถึงโรงแรม",
-          map: "https://www.google.com/maps/search/?api=1&query=Quintessa+Hotel+Osaka+Shinsaibashi",
-          transit: "Kintetsu Nara Line (Rapid Express) ตรงเข้า Osaka-Namba (40 นาที) + Midosuji Line 1 ป้ายถึง Shinsaibashi",
-          fare: "IC Card ¥870 / คน (¥680+¥190)"
+          title: "รถไฟตรงไปนารา → สวนนารา & วัดโทไดจิ (ปิด 16:30)",
+          desc: "ถึง Kintetsu-Nara ~13:50 น. ให้อาหารกวาง (ขนมเซมเบ้ ¥200 เงินสด) และเข้าชมหลวงพ่อโตวัดโทไดจิ (¥800) ก่อนปิด 16:30 น.",
+          map: "https://www.google.com/maps/search/?api=1&query=Todai-ji+Temple+Nara",
+          transit: "Hanshin / Kintetsu Rapid Express ตรงจาก Kobe-Sannomiya → Kintetsu-Nara (~80 นาที, 0 ต่อรถ)",
+          fare: "IC Card ¥870 / คน"
         },
         {
           id: "d3_4",
-          time: "17:30 – 20:45",
-          start: "17:30",
+          time: "16:45 – 17:45",
+          start: "16:45",
+          end: "17:45",
+          block: "เย็น",
+          title: "นั่งรถไฟตรงเข้านัมบะ → เช็คอิน Quintessa Hotel",
+          desc: "นั่ง Kintetsu Rapid Express ตรงเข้า Osaka-Namba ต่อใต้ดิน 1 ป้ายถึง Shinsaibashi (Exit 4-B/6) รับกระเป๋าที่ส่งมาล่วงหน้า",
+          map: "https://www.google.com/maps/search/?api=1&query=Quintessa+Hotel+Osaka+Shinsaibashi",
+          transit: "Kintetsu Nara Line (Rapid Express) ตรงเข้า Osaka-Namba (40 นาที) + Midosuji 1 ป้ายถึง Shinsaibashi",
+          fare: "IC Card ¥680 + ¥190 / คน"
+        },
+        {
+          id: "d3_5",
+          time: "18:30 – 20:45",
+          start: "18:30",
           end: "20:45",
-          block: "เย็น–ค่ำ",
+          block: "ค่ำ",
           title: "มื้อเย็น & เดินเล่นโดทงโบริ / ชินไซบาชิ",
-          desc: "เดินจากโรงแรม 5–10 นาที ชิมอาหารโอซาก้า ถ่ายรูปป้ายกูลิโกะ ช้อปปิ้งถนนชินไซบาชิ (ตลาดคุโรมงปิดเย็นแล้ว เน้นโดทงโบริแทน)",
+          desc: "เดินจากโรงแรม 5–10 นาที ชิมอาหารโอซาก้า ถ่ายรูปป้ายกูลิโกะ และช้อปปิ้งถนนชินไซบาชิ",
           map: "https://www.google.com/maps/search/?api=1&query=Dotonbori+Osaka",
           transit: "เดินเท้าจาก Quintessa Hotel (5–10 นาที)",
           fare: "เดิน"
@@ -913,68 +925,56 @@
     },
     day4: {
       date: "2026-12-23",
-      title: "วันที่ 4 — พุธ 23 ธ.ค. 2026: เที่ยวโกเบ (Kobe Day Trip)",
-      alert: "🥩 ร้าน Steakland Kobe เปิด 11:00 น. — แนะนำออกจากโรงแรม 09:50 น. เพื่อไปต่อคิวรอบแรก 10:50 น. จะได้ทานเลยไม่ต้องรอนาน",
+      title: "วันที่ 4 — พุธ 23 ธ.ค. 2026: วัดดารุมะ (Katsuo-ji) → Izakaya Toyo → ปราสาทโอซาก้า",
+      alert: "🏮 วันพุธ Izakaya Toyo เปิด 13:00 น. (รับเฉพาะเงินสด, ยืนทานกลางแจ้ง) — ช่วงเช้าไปวัดดารุมะ (Katsuo-ji) แล้วนั่งรถไฟมาต่อคิว Toyo ~12:40 น. จากนั้นเดินเที่ยวปราสาทโอซาก้าต่อได้เลยครับ",
       stops: [
         {
           id: "d4_1",
-          time: "09:50 – 10:45",
-          start: "09:50",
-          end: "10:45",
+          time: "08:30 – 11:30",
+          start: "08:30",
+          end: "11:30",
           block: "เช้า",
-          title: "เดินทางจากชินไซบาชิ → เมืองโกเบ (Sannomiya)",
-          desc: "นั่งใต้ดินไป Umeda แล้วต่อรถไฟ JR Special Rapid หรือ Hankyu ไปลงสถานี Sannomiya",
-          map: "https://www.google.com/maps/search/?api=1&query=Kobe+Sannomiya+Station",
-          transit: "Midosuji Line (Shinsaibashi → Umeda 7 นาที) → Hankyu Limited Express (27 นาที, ไม่เสียค่าตั๋วเสริม) หรือ JR Special Rapid (21 นาที)",
-          fare: "IC Card ¥570–¥660 / คน"
+          title: "วัดคัตสึโอจิ (Katsuo-ji / วัดดารุมะ)",
+          desc: "ชมตุ๊กตาดารุมะนับพันทั่ววัดบนเขา (ค่าเข้า ¥500 เงินสด) บรรยากาศสงบ เดินสบาย",
+          map: "https://www.google.com/maps/search/?api=1&query=Katsuo-ji+Temple+Osaka",
+          transit: "Midosuji Line จาก Shinsaibashi ตรงไปลง Minoh-Kayano (~32 นาที) + รถบัส Hankyu ไปวัด (~20 นาที)",
+          fare: "IC Card ~¥1,100 ไป-กลับ + บัส ~¥800"
         },
         {
           id: "d4_2",
-          time: "10:50 – 12:15",
-          start: "10:50",
-          end: "12:15",
-          block: "เที่ยง",
-          title: "ทานเนื้อโกเบที่ Steakland Kobe (เปิด 11:00)",
-          desc: "เดินจากสถานี Sannomiya 3–5 นาที รอหน้าร้าน 10:50 เพื่อเข้าทานรอบแรก (จ่ายด้วย YouTrip ได้)",
-          map: "https://www.google.com/maps/search/?api=1&query=Steakland+Kobe",
-          transit: "เดิน 3–5 นาทีจากสถานี Kobe-Sannomiya",
-          fare: "YouTrip ~¥5,000–¥7,000 / คน"
+          time: "12:35 – 14:15",
+          start: "12:35",
+          end: "14:15",
+          block: "เที่ยง–บ่าย",
+          title: "Izakaya Toyo (ร้านดัง Netflix ย่าน Kyobashi, เปิด 13:00)",
+          desc: "ถึง ~12:40 เพื่อรอเปิด 13:00 น. ร้านสตรีทฟู้ดยืนทานกลางแจ้ง (รับเฉพาะเงินสด) ชิมทูน่าเผาไฟ & ปูสด",
+          map: "https://www.google.com/maps/search/?api=1&query=Izakaya+Toyo+Kyobashi+Osaka",
+          transit: "รถบัสกลับ Minoh-Kayano → Midosuji Line ลง Yodoyabashi → ต่อสาย Keihan ลง Kyobashi (~45 นาที)",
+          fare: "IC Card ~¥400 + อาหารเงินสด"
         },
         {
           id: "d4_3",
-          time: "12:35 – 14:45",
-          start: "12:35",
-          end: "14:45",
+          time: "14:30 – 17:00",
+          start: "14:30",
+          end: "17:00",
           block: "บ่าย",
-          title: "นั่งกระเช้าชมสวนสมุนไพรนุโนะบิกิ (Nunobiki Herb Gardens)",
-          desc: "นั่งกระเช้าขึ้นเขา ชมวิวเมืองโกเบและสวนดอกไม้แบบไม่ต้องเดินขึ้นเขาให้เหนื่อย (ค่ากระเช้าไป-กลับ ¥2,500)",
-          map: "https://www.google.com/maps/search/?api=1&query=Kobe+Nunobiki+Herb+Gardens",
-          transit: "Kobe Subway (Seishin-Yamate Line) 1 ป้าย Sannomiya → Shin-Kobe (2 นาที) เดิน 5 นาทีถึงสถานีกระเช้า",
-          fare: "IC Card ¥210 + กระเช้า ¥2,500 (YouTrip)"
+          title: "ปราสาทโอซาก้า (Osaka Castle Park)",
+          desc: "อยู่ติดกับย่าน Kyobashi เดินเล่นสวนปราสาทโอซาก้าและถ่ายรูปกับตัวปราสาท",
+          map: "https://www.google.com/maps/search/?api=1&query=Osaka+Castle",
+          transit: "เดิน 15 นาทีจาก Kyobashi หรือนั่ง JR Loop Line 1 ป้ายลง Osakajokoen",
+          fare: "เดิน / IC Card ¥150"
         },
         {
           id: "d4_4",
-          time: "15:20 – 17:00",
-          start: "15:20",
-          end: "17:00",
-          block: "บ่ายแก่",
-          title: "ท่าเรือโกเบ (Meriken Park & Kobe Port Tower)",
-          desc: "นั่งกระเช้าลงมา กลับสถานี Motomachi แล้วเดินชิลริมอ่าวโกเบ ถ่ายรูปกับ Kobe Port Tower",
-          map: "https://www.google.com/maps/search/?api=1&query=Meriken+Park+Kobe",
-          transit: "Kobe Subway Shin-Kobe → Sannomiya (¥210) → JR/Hanshin 1 ป้ายลง Motomachi (¥130) เดินลงใต้ 10 นาที",
-          fare: "IC Card ~¥340 / คน"
-        },
-        {
-          id: "d4_5",
-          time: "17:15 – 20:15",
-          start: "17:15",
+          time: "17:30 – 20:15",
+          start: "17:30",
           end: "20:15",
           block: "เย็น–ค่ำ",
-          title: "นั่งรถไฟตรงกลับนัมบะ → มื้อเย็นชินไซบาชิ",
-          desc: "นั่งรถไฟสาย Hanshin Rapid Express จาก Motomachi ตรงเข้า Osaka-Namba ไม่ต้องเปลี่ยนรถที่ Umeda",
+          title: "กลับชินไซบาชิ → มื้อเย็นอุ่นๆ & พักผ่อน",
+          desc: "นั่งใต้ดินกลับย่านชินไซบาชิ ทานมื้อเย็นแบบนั่งสบายๆ ใกล้โรงแรม Quintessa",
           map: "https://www.google.com/maps/search/?api=1&query=Shinsaibashi+Osaka",
-          transit: "Hanshin Namba Line (Rapid Express) Motomachi → Osaka-Namba (40–45 นาที) + Midosuji 1 ป้ายถึง Shinsaibashi",
-          fare: "IC Card ¥610 / คน (¥420+¥190)"
+          transit: "ใต้ดิน Nagahori Line (สายสีเขียว) จาก Osaka Business Park / Kyobashi ตรงถึง Shinsaibashi (~12 นาที)",
+          fare: "IC Card ¥240 / คน"
         }
       ]
     },
@@ -1088,8 +1088,8 @@
     const mapDate = {
       "2026-12-20": "วันนี้คือ วันที่ 1 (อา. 20 ธ.ค.) — ขอให้เดินทางปลอดภัยครับ!",
       "2026-12-21": "วันนี้คือ วันที่ 2 (จ. 21 ธ.ค.) — เที่ยวเกียวโต!",
-      "2026-12-22": "วันนี้คือ วันที่ 3 (อ. 22 ธ.ค.) — อย่าลืมส่งกระเป๋าก่อน 08:30 น.!",
-      "2026-12-23": "วันนี้คือ วันที่ 4 (พ. 23 ธ.ค.) — กินเนื้อโกเบ 11:00 น.!",
+      "2026-12-22": "วันนี้คือ วันที่ 3 (อ. 22 ธ.ค.) — ส่งกระเป๋า → โกเบ → นารา → โอซาก้า!",
+      "2026-12-23": "วันนี้คือ วันที่ 4 (พ. 23 ธ.ค.) — วัดดารุมะ → Izakaya Toyo (เปิด 13:00)!",
       "2026-12-24": "วันนี้คือ วันที่ 5 (พฤ. 24 ธ.ค.) — เช็คเอาท์ไม่เกิน 14:00 น.!"
     };
     const statusEl = document.getElementById("live-status-text");
@@ -1163,8 +1163,8 @@
     const map = {
       d1_1: "plane", d1_2: "train", d1_3: "hotel", d1_4: "uji", d1_5: "gion", d1_6: "hotel",
       d2_1: "inari", d2_2: "bamboo", d2_3: "kiyomizu", d2_4: "market", d2_5: "train",
-      d3_1: "hotel", d3_2: "nara", d3_3: "hotel", d3_4: "dotonbori",
-      d4_1: "train", d4_2: "steak", d4_3: "ropeway", d4_4: "kobeport", d4_5: "dotonbori",
+      d3_1: "hotel", d3_2: "steak", d3_3: "nara", d3_4: "hotel", d3_5: "dotonbori",
+      d4_1: "inari", d4_2: "market", d4_3: "kiyomizu", d4_4: "dotonbori",
       d5_1: "market", d5_2: "curry", d5_3: "hotel", d5_4: "train", d5_5: "plane"
     };
     return scenes[map[id]] || scenes.train;
@@ -1184,14 +1184,14 @@
       d2_4: "A_view_of_Nishiki_Market,_Kyoto,_Japan.jpg",
       d2_5: "Kyoto_Station.jpg",
       d3_1: "Hotel_Intergate_Kyoto_Shijo_Shinmachi_Intergate_Room_20210515-001.jpg",
-      d3_2: "Deer_at_Nara.jpg",
-      d3_3: "Mitsui_Garden_Hotel_Osaka_Premier_Superior_bedroom_20140316-001.jpg",
-      d3_4: "Dotonbori,_Osaka,_at_night,_November_2016.jpg",
-      d4_1: "Kobe_port_tower11s3200.jpg",
-      d4_2: "Kobe_Beef.jpg",
-      d4_3: "Nunobiki_waterfall.jpg",
-      d4_4: "Kobe_port_tower11s3200.jpg",
-      d4_5: "Dotonbori,_Osaka,_at_night,_November_2016.jpg",
+      d3_2: "Kobe_Beef.jpg",
+      d3_3: "Deer_at_Nara.jpg",
+      d3_4: "Mitsui_Garden_Hotel_Osaka_Premier_Superior_bedroom_20140316-001.jpg",
+      d3_5: "Dotonbori,_Osaka,_at_night,_November_2016.jpg",
+      d4_1: "Katsuoji-daruma.jpg",
+      d4_2: "Dotonbori,_Osaka,_at_night,_November_2016.jpg",
+      d4_3: "Osaka_Castle_02bs3200.jpg",
+      d4_4: "Dotonbori,_Osaka,_at_night,_November_2016.jpg",
       d5_1: "Dotonbori,_Osaka,_at_night,_November_2016.jpg",
       d5_2: "Beef_curry_rice_003.jpg",
       d5_3: "Mitsui_Garden_Hotel_Osaka_Premier_Superior_bedroom_20140316-001.jpg",
