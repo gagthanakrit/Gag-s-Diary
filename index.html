@@ -757,9 +757,11 @@
           start: "12:40",
           end: "15:45",
           block: "บ่าย",
-          title: "เมืองอุจิ (Uji): ทานมื้อเที่ยง + วัดเบียวโดอิน + ถนนชาเขียว",
-          desc: "นั่งรถไฟ JR ไปอุจิ ทานมื้อเที่ยงแถวสถานี เดินเล่นถนน Byodoin Omotesando และเข้าชมวัดเบียวโดอิน (ค่าเข้า ¥700)",
+          title: "เมืองอุจิ (Uji): มื้อเที่ยง Renge Chaya + วัดเบียวโดอิน",
+          desc: "ทานมื้อเที่ยงคุ้มค่าที่ร้าน Renge Chaya (ชุดทงคัตสึ / อุด้ง ~¥900–¥1,200) แล้วเดินชมวัดเบียวโดอิน (¥700) & สวนริมแม่น้ำอุจิ",
           map: "https://www.google.com/maps/search/?api=1&query=Byodoin+Temple+Uji",
+          extraMap: "https://www.google.com/maps/search/?api=1&query=Renge+Chaya+Uji+Kyoto",
+          extraMapLabel: "🍜 แผนที่ Renge Chaya",
           transit: "JR Nara Line (Rapid/Local) จาก Kyoto (12:15) → JR Uji (12:40) แล้วเดิน 10–15 นาที",
           fare: "IC Card ¥240 / คน"
         },
@@ -1058,6 +1060,7 @@
 
   let currentTab = "day1";
   const STORAGE_KEY = "japan_trip_2026_checks_v1";
+  const openDrawers = new Set();
 
   function loadChecks() {
     try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
@@ -1241,9 +1244,10 @@
                 <div class="stop-desc">${stop.desc}</div>
                 <div class="stop-actions">
                   <a class="btn btn-map" href="${stop.map}" target="_blank" rel="noopener">🗺️ เปิด Google Maps</a>
+                  ${stop.extraMap ? `<a class="btn btn-map" href="${stop.extraMap}" target="_blank" rel="noopener">${stop.extraMapLabel || '📍 แผนที่เพิ่มเติม'}</a>` : ""}
                   <button class="btn" type="button" onclick="toggleTransit('${stop.id}')">🚆 วิธีเดินทางละเอียด</button>
                 </div>
-                <div class="transit-drawer" id="transit-${stop.id}">
+                <div class="transit-drawer ${openDrawers.has(stop.id) ? 'open' : ''}" id="transit-${stop.id}">
                   <div><strong>การเดินทาง:</strong> ${stop.transit}</div>
                   <div class="fare-chip">ค่าใช้จ่าย: ${stop.fare}</div>
                 </div>
@@ -1274,7 +1278,14 @@
 
   window.toggleTransit = function(id) {
     const el = document.getElementById(`transit-${id}`);
-    el.classList.toggle("open");
+    if (!el) return;
+    if (openDrawers.has(id)) {
+      openDrawers.delete(id);
+      el.classList.remove("open");
+    } else {
+      openDrawers.add(id);
+      el.classList.add("open");
+    }
   };
 
   function showView(viewName) {
